@@ -28,4 +28,4 @@ jobs:
         run: |
           echo "Este é o Lab 01 do curso de Github Actions"
           echo "Workflow executado com sucesso"
-          echo "Pronto para os próximos desafios!"
+          echo "Pronto para os próximos desafios vamos pra cima!"
