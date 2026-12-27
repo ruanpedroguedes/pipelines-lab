@@ -1,6 +1,10 @@
 name: Pipeline Lab 01 - GitHub Actions
 
 on:
+  push:
+    branches: [main ]
+  pull:_request:
+    branches: [ main ]
   workflow_dispatch:
 
 jobs:
