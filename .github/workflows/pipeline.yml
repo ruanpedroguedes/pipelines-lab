@@ -1,35 +1,45 @@
-name: Pipeline Lab 01 - GitHub Actions
+
+name: "Lab 01 - Estrutura de Diretórios e Arquivos"
+
 
 on:
-  push:
-    branches: [main ]
-  pull_request:
-    branches: [ main ]
-  workflow_dispatch:
+  push:                    # Executa quando houver push
+    branches: [ main ]     # Apenas na branch main
+  workflow_dispatch:       # Permite execução manual pela interface
+
+
+env:
+  NODE_VERSION: '18'      
 
 jobs:
-  hello-job:
-    runs-on: ubuntu-latest
-
+  demonstrar-estrutura:                  
+    name: "Demonstrar Estrutura Básica"  
+    runs-on: ubuntu-latest             
+ 
     steps:
-      - name: Checkout Código
-        uses: actions/checkout@v4
-
-      - name: Executar Hello World
-        run: echo "Hello Github Actions"
-
-      - name: Mostrar informações do Sistema
+      - name: Checkout do código
+        uses: actions/checkout@v4        
+    
+      - name: Mostrar estrutura .github/workflows
+        run: |                          
+          echo "=== ESTRUTURA DO DIRETÓRIO .github/workflows ==="
+          ls -la .github/workflows/
+          echo ""
+          echo "Total de workflows: $(ls -1 .github/workflows/*.y*ml 2>/dev/null | wc -l)"
+      
+    
+      - name: Elementos obrigatórios do workflow
         run: |
-          echo "Sistema Operacional: ${{ runner.os }}"
-          echo "Diretório Atual: $(pwd)"
-          echo "Data Atual: $(date)"
-          echo "Usuário: $(whoami)"
-
-      - name: Listar arquivos do repositório
-        run: ls -la
-
-      - name: Comandos múltiplos
+          echo "=== ELEMENTOS OBRIGATÓRIOS ==="
+          echo "1. name: Nome do workflow"
+          echo "2. on: Eventos de trigger (push, workflow_dispatch)"
+          echo "3. jobs: Tarefas a executar"
+      
+     
+      - name: Variáveis e contextos
         run: |
-          echo "Este é o Lab 01 do curso de Github Actions"
-          echo "Workflow executado com sucesso"
-          echo "Pronto para os próximos desafios vamos pra cima!"
+          echo "=== VARIÁVEIS E CONTEXTOS ==="
+          echo "Variável env: ${{ env.NODE_VERSION }}"      # Acessa variável de ambiente
+          echo "Repositório: ${{ github.repository }}"      # Contexto do GitHub
+          echo "Branch: ${{ github.ref_name }}"             # Nome da branch
+          echo "Actor: ${{ github.actor }}"                 # Usuário que executou
