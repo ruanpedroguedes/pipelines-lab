@@ -3,9 +3,9 @@ name: "Lab 01 - Estrutura de Diretórios e Arquivos"
 
 
 on:
-  push:                    # Executa quando houver push
-    branches: [ main ]     # Apenas na branch main
-  workflow_dispatch:       # Permite execução manual pela interface
+  push:                    
+    branches: [ main ]     
+  workflow_dispatch:       
 
 
 env:
